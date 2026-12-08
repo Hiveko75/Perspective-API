@@ -138,6 +138,11 @@ stonecutter {
         replace("net.minecraft.client.gui.GuiGraphics", "net.minecraft.client.gui.GuiGraphicsExtractor")
         replace("GuiGraphics", "GuiGraphicsExtractor")
     }
+
+    // 26.4: GUI draw calls take a GuiPipeline
+    replacements.string(current.parsed >= "26.4") {
+        replace("net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED", "net.minecraft.client.gui.GuiPipeline.TEXTURED")
+    }
 }
 
 // region Dependencies

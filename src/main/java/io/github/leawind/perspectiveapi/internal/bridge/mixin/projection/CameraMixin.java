@@ -51,7 +51,14 @@ public abstract class CameraMixin
   @Unique private boolean perspective_api$orthographic;
   @Unique private float perspective_api$orthographicHeight;
 
+  /*? if >=26.4 {*/
+  /*// 26.4: the culling projection is made inside createCullFrustum (Matrix4f.perspective, then new Frustum)
+  @com.llamalad7.mixinextras.injector.ModifyExpressionValue(
+      method = "createCullFrustum",
+      at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4f;perspective(FFFFZ)Lorg/joml/Matrix4f;"))
+  *//*? } else {*/
   @ModifyReturnValue(method = "createProjectionMatrixForCulling", at = @At("RETURN"))
+  /*? }*/
   private Matrix4f perspective_api$modifyProjectionForCulling(Matrix4f original) {
     perspective_api$updateProjectionState();
     if (!perspective_api$orthographic) return original;

@@ -37,7 +37,18 @@ public final class DrawContext {
 
   /// Renders a tooltip using Minecraft's native tooltip renderer.
   public void tooltip(Font font, List<Component> lines, int mouseX, int mouseY) {
-    /*? if >=26.3 {*/
+    /*? if >=26.4 {*/
+    /*// 26.4: the last value is the number of lines before the gap (was: a gap after the first line)
+    graphics.nextStratum();
+    graphics.tooltip(
+        font,
+        vanillaTooltipLines(lines),
+        mouseX,
+        mouseY,
+        net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner.INSTANCE,
+        null,
+        1);
+    *//*? } else if >=26.3 {*/
     graphics.nextStratum();
     graphics.tooltip(
         font,
